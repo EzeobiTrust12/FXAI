@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>fxpicher | Trading cockpit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="login-screen" id="login-screen" aria-label="fxpicher owner login">
+    <div class="login-card">
+      <div class="brand-block">
+        <div class="brand-mark">fx</div>
+        <div>
+          <small>Private workspace</small>
+          <strong>fxpicher</strong>
+        </div>
+      </div>
+      <h1>Welcome back, <span id="login-owner-name">Trust</span>.</h1>
+      <p>Access your multi-account trading cockpit.</p>
+      <form id="login-form">
+        <label>
+          <span>Username</span>
+          <input id="username" name="username" autocomplete="username" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="primary-btn">Enter cockpit</button>
+        <div id="login-error" class="login-error" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-line">
+        <div class="brand-mark">fx</div>
+        <div>
+          <span>fxpicher</span>
+        </div>
+      </div>
+
+      <div class="workspace-card">
+        <span class="eyebrow">Workspace</span>
+        <strong id="account-status">Add account details in .env</strong>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#overview" class="nav-item active">Overview</a>
+        <a href="#markets" class="nav-item">Markets</a>
+        <a href="#positions" class="nav-item">Positions</a>
+        <a href="#signals" class="nav-item">Signals</a>
+        <a href="#accounts" class="nav-item">Accounts</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-feed">
+          <span class="live-dot"></span>
+          <div>
+            <small>Market feed</small>
+            <strong id="feed-status">Live stream</strong>
+          </div>
+        </div>
+
+        <div class="owner-block">
+          <div class="avatar-pill" id="owner-badge">T</div>
+          <div>
+            <strong id="owner-display-name">Trust</strong>
+            <small>Owner</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel" id="overview">
+      <header class="topbar">
+        <div>
+          <small>Thursday, Aug 28</small>
+          <h1>Good morning, <span id="greeting-name">Trust</span></h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-btn" type="button">Search</button>
+          <button class="icon-btn" type="button" aria-label="Notifications">⚑</button>
+          <button class="avatar-btn" type="button" id="owner-initials">T</button>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="card hero-card">
+          <div class="card-head">
+            <div>
+              <small>Portfolio balance</small>
+              <h2 id="portfolio-balance">$0.00</h2>
+            </div>
+            <span class="status-pill">Live</span>
+          </div>
+          <div class="balance-meta">
+            <span id="portfolio-change">Add an account to activate the balance</span>
+            <span class="spark-inline"></span>
+          </div>
+          <svg class="sparkline" viewBox="0 0 560 120" preserveAspectRatio="none" aria-hidden="true">
+            <path class="fill-path" d="M0 80C70 70 100 82 140 72C180 62 220 28 270 46C320 64 360 30 430 46C480 58 514 54 560 42V120H0Z"></path>
+            <path class="line-path" d="M0 80C70 70 100 82 140 72C180 62 220 28 270 46C320 64 360 30 430 46C480 58 514 54 560 42"></path>
+          </svg>
+          <div class="axis-row"><span>Aug 01</span><span>Aug 08</span><span>Aug 15</span><span>Aug 22</span><span>Today</span></div>
+        </article>
+
+        <article class="card ai-card" id="signals">
+          <div class="card-head compact">
+            <div class="ai-header">
+              <span class="ai-badge">AI</span>
+              <div>
+                <small data-brand>DeepceAI</small>
+                <h3>Signal brief</h3>
+              </div>
+            </div>
+            <span class="status-pill success">Running</span>
+          </div>
+          <ul class="signal-list">
+            <li><span class="signal-dot green"></span>EUR/USD momentum remains constructive above the short-term trend.</li>
+            <li><span class="signal-dot amber"></span>London close may produce liquidity compression in JPY pairs.</li>
+            <li><span class="signal-dot blue"></span>Risk remains balanced while the portfolio stays within allocation limits.</li>
+          </ul>
+          <button class="primary-btn full" id="scan" type="button">Run market scan</button>
+        </article>
+      </section>
+
+      <section class="card bot-panel">
+        <div class="section-header compact">
+          <div>
+            <small>Bot control</small>
+            <h2>FXPitcher engine</h2>
+          </div>
+          <span class="status-pill" id="bot-live-pill">Ready</span>
+        </div>
+
+        <div class="bot-status-grid">
+          <div class="bot-status-box">
+            <span class="label">Bot state</span>
+            <strong id="bot-status-text">Offline</strong>
+          </div>
+          <div class="bot-status-box">
+            <span class="label">Mode</span>
+            <strong id="bot-mode-text">DEMO</strong>
+          </div>
+          <div class="bot-status-box">
+            <span class="label">Balance</span>
+            <strong id="bot-balance-text">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="bot-control-stack">
+          <div class="button-row">
+            <button class="primary-btn" id="start-bot-btn" type="button">Start</button>
+            <button class="secondary-btn" id="stop-bot-btn" type="button">Stop</button>
+            <button class="secondary-btn" id="pause-bot-btn" type="button">Pause</button>
+            <button class="secondary-btn" id="resume-bot-btn" type="button">Resume</button>
+          </div>
+
+          <div class="mode-row" aria-label="Bot mode switcher">
+            <button class="mode-btn active" data-mode="DEMO" type="button">DEMO</button>
+            <button class="mode-btn" data-mode="PAPER" type="button">PAPER</button>
+            <button class="mode-btn" data-mode="ANALYSIS_ONLY" type="button">ANALYSIS</button>
+            <button class="mode-btn" data-mode="PAUSED" type="button">PAUSED</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-row">
+        <article class="summary-card">
+          <small>Net exposure</small>
+          <strong>$18.4k</strong>
+          <span class="positive">+2.1% today</span>
+        </article>
+        <article class="summary-card">
+          <small>Open P/L</small>
+          <strong>+$1,146</strong>
+          <span class="positive">2 trades active</span>
+        </article>
+        <article class="summary-card">
+          <small>Bot status</small>
+          <strong id="bot-mini-status">Watching</strong>
+          <span class="neutral">FXPitcher engine</span>
+        </article>
+        <article class="summary-card">
+          <small>Broker links</small>
+          <strong id="broker-count">0</strong>
+          <span class="neutral">Accounts synced</span>
+        </article>
+      </section>
+
+      <section class="section-header" id="markets">
+        <div>
+          <small>Live watchlist</small>
+          <h2>Markets in motion</h2>
+        </div>
+        <button class="ghost-btn" type="button">View all</button>
+      </section>
+
+      <section class="market-grid">
+        <article class="market-card selected">
+          <div class="market-top">
+            <div class="pair-badge eur">€</div>
+            <div>
+              <strong>EUR/USD</strong>
+              <small>Euro / US Dollar</small>
+            </div>
+            <span class="market-trend up">+0.42%</span>
+          </div>
+          <div class="market-price" data-key="eur">1.16482</div>
+          <div class="market-move up">+0.00486</div>
+          <svg class="mini-line up" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 42C28 36 44 38 64 28C88 18 104 33 120 27C146 18 168 24 190 18C218 10 248 18 300 8" /></svg>
+          <div class="market-foot"><span>Spread 0.6</span><span>Updated now</span></div>
+        </article>
+
+        <article class="market-card">
+          <div class="market-top">
+            <div class="pair-badge gbp">£</div>
+            <div>
+              <strong>GBP/USD</strong>
+              <small>British Pound / US Dollar</small>
+            </div>
+            <span class="market-trend down">-0.18%</span>
+          </div>
+          <div class="market-price" data-key="gbp">1.34816</div>
+          <div class="market-move down">-0.00244</div>
+          <svg class="mini-line down" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 16C28 14 44 24 64 20C88 16 116 28 140 30C162 34 190 24 220 34C248 42 272 38 300 50" /></svg>
+          <div class="market-foot"><span>Spread 0.8</span><span>Updated now</span></div>
+        </article>
+
+        <article class="market-card">
+          <div class="market-top">
+            <div class="pair-badge jpy">¥</div>
+            <div>
+              <strong>USD/JPY</strong>
+              <small>US Dollar / Japanese Yen</small>
+            </div>
+            <span class="market-trend up">+0.27%</span>
+          </div>
+          <div class="market-price" data-key="jpy">147.284</div>
+          <div class="market-move up">+0.390</div>
+          <svg class="mini-line up" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 38C30 34 52 30 86 28C124 26 148 16 180 22C214 30 248 18 300 12" /></svg>
+          <div class="market-foot"><span>Spread 0.7</span><span>Updated now</span></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid" id="positions">
+        <div class="card positions-card">
+          <div class="section-header compact">
+            <div>
+              <small>Exposure</small>
+              <h2>Open positions</h2>
+            </div>
+            <button class="ghost-btn" type="button">New trade</button>
+          </div>
+
+          <table class="positions-table">
+            <thead>
+              <tr>
+                <th>Pair</th>
+                <th>Side</th>
+                <th>Size</th>
+                <th>Entry</th>
+                <th>Current</th>
+                <th>P/L</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>€ EUR/USD</td>
+                <td><span class="tag buy">Buy</span></td>
+                <td>0.20</td>
+                <td>1.15904</td>
+                <td class="eur-current">1.16482</td>
+                <td class="positive">+$115.60</td>
+              </tr>
+              <tr>
+                <td>£ GBP/USD</td>
+                <td><span class="tag sell">Sell</span></td>
+                <td>0.10</td>
+                <td>1.35120</td>
+                <td class="gbp-current">1.34816</td>
+                <td class="positive">+$30.40</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="card insight-card">
+          <div class="section-header compact">
+            <div>
+              <small>AI briefing</small>
+              <h2>What the bot sees</h2>
+            </div>
+          </div>
+          <ul class="note-list">
+            <li><span class="signal-dot green"></span>Momentum remains intact above support zones.</li>
+            <li><span class="signal-dot amber"></span>Watch volatility around major London session liquidity.</li>
+          </ul>
+          <button class="secondary-btn full" type="button">Open analysis</button>
+        </aside>
+      </section>
+
+      <section class="card accounts-panel" id="accounts">
+        <div class="section-header compact">
+          <div>
+            <small>Account manager</small>
+            <h2>Broker accounts</h2>
+          </div>
+          <button class="ghost-btn" type="button" id="new-account-btn">+ Add account</button>
+        </div>
+
+        <div class="account-form hidden" id="account-form-wrapper">
+          <form id="account-form">
+            <div class="field-grid" id="form-fields">
+              <label>
+                <span>Account name</span>
+                <input name="label" placeholder="My Trading Account" required />
+              </label>
+              <label>
+                <span>Broker</span>
+                <select name="type" id="broker-type">
+                  <option value="MT5">MetaTrader 5</option>
+                  <option value="EXNESS">Exness</option>
+                  <option value="OANDA">OANDA</option>
+                </select>
+              </label>
+              <!-- MT5 Fields -->
+              <label id="field-login" class="broker-field mt5-field">
+                <span>Login (Account #)</span>
+                <input name="login" placeholder="1234567" />
+              </label>
+              <label id="field-server" class="broker-field mt5-field">
+                <span>Server</span>
+                <input name="server" placeholder="MetaQuotes-Demo" />
+              </label>
+              <label id="field-password" class="broker-field mt5-field">
+                <span>Trading Password</span>
+                <input name="password" type="password" placeholder="••••••••" />
+              </label>
+
+              <!-- OANDA Fields -->
+              <label id="field-accountId" class="broker-field oanda-field hidden">
+                <span>Account ID</span>
+                <input name="accountId" placeholder="001-011-1234567-001" />
+              </label>
+              <label id="field-token" class="broker-field oanda-field hidden">
+                <span>API Token</span>
+                <input name="token" type="password" placeholder="••••••••" />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">Connect account</button>
+              <button type="button" class="secondary-btn" id="cancel-account-btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="account-grid" id="account-grid"></div>
+      </section>
+
+      <footer class="page-foot">
+        <div><span class="live-dot"></span> <span>Live data mode</span></div>
+        <div>
+          <span id="data-source-status">Awaiting feed</span>
+          <span>· Last sync <strong id="sync">now</strong></span>
+          <button class="link-btn" id="logout" type="button">Log out</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="App navigation">
+    <button class="nav-btn active" type="button" aria-label="Overview">⌂</button>
+    <button class="nav-btn" type="button" aria-label="Markets">◌</button>
+    <button class="nav-btn" type="button" aria-label="Positions">▣</button>
+    <button class="nav-btn" type="button" aria-label="Accounts">◎</button>
+    <button class="nav-btn" type="button" aria-label="Alerts">◔</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

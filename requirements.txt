@@ -1,0 +1,29 @@
+# FXPitcher Trading Bot Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core framework
+fastapi>=0.104.0           # REST API framework
+uvicorn>=0.24.0            # ASGI server
+pydantic>=2.0.0            # Data validation
+
+# Async support
+aiohttp>=3.9.0             # Async HTTP client
+
+# Database
+# (SQLite built-in to Python)
+
+# Optional broker integration
+MetaTrader5>=5.0.0         # Local MT5 terminal access (optional)
+
+# AI providers
+openai>=1.0.0              # OpenAI API (optional)
+
+# Development and testing
+pylint>=3.0.0              # Code quality
+pytest>=7.0.0              # Testing framework
+pytest-cov>=4.0.0          # Coverage reports
+pytest-asyncio>=0.21.0     # Async test support
+black>=23.0.0              # Code formatting
+
+# Monitoring and logging
+python-json-logger>=2.0.0  # JSON logging (optional)
